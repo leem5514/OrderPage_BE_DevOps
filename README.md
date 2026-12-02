@@ -16,6 +16,8 @@ EKS 내부 Prometheus 수집 경로와 공개 차단 경계는 [Prometheus 수�
 
 이 레포지토리는 DevOps 포트폴리오의 애플리케이션 배포 대상입니다. Jenkins에서 테스트와 Docker 이미지 빌드를 수행하고, 이미지는 Amazon ECR에 push한 뒤 Infra 레포지토리의 Kubernetes manifest를 통해 EKS에 배포합니다.
 
+CI/CD 배포 실험에서는 이 문서 변경을 새 소스 커밋으로 사용합니다. Dockerfile은 README를 이미지에 복사하지 않으며 Jenkins가 이미지에 소스 커밋 라벨을 기록하므로, 앱 기능을 바꾸지 않고 서로 다른 이미지 digest의 A→B 배포 경로를 검증할 수 있습니다. 배포 결과와 측정값은 Infra 레포지토리의 통합 점검표에 기록합니다.
+
 ## Tech Stack
 
 - Java 21 LTS
