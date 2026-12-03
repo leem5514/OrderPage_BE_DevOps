@@ -7,6 +7,11 @@ COPY src src
 RUN sh gradlew --no-daemon bootJar
 
 FROM eclipse-temurin:21-jre
+# Apply available distribution fixes even when the upstream JRE image has not
+# been rebuilt yet. Keep the JRE major version and application dependencies.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 # wildcard 대신 실행 가능한 bootJar만 복사한다.
 COPY --from=build /app/build/libs/app.jar app.jar
