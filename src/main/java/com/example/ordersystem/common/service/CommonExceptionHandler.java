@@ -9,6 +9,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +17,13 @@ import lombok.extern.slf4j.Slf4j;
 @ControllerAdvice
 @Slf4j
 public class CommonExceptionHandler {
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<CommonErrorDto> resourceNotFoundHandler(NoResourceFoundException e) {
+        // 요청 경로와 입력값을 노출하지 않고 누락된 리소스를 404로 분류한다.
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new CommonErrorDto(HttpStatus.NOT_FOUND.value(), "요청한 리소스를 찾을 수 없습니다."));
+    }
 
     // controller 단에서 발생하는 모든 EntityNotFoundException catch
     @ExceptionHandler(EntityNotFoundException.class)
