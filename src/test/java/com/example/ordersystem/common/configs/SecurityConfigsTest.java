@@ -32,6 +32,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ActiveProfiles("test")
 class SecurityConfigsTest {
 
+    @Test
+    void unmappedPublicRootReturnsNotFound() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status_code").value(404))
+                .andExpect(jsonPath("$.error_message").value("요청한 리소스를 찾을 수 없습니다."));
+    }
+
     @Autowired
     private MockMvc mockMvc;
 
